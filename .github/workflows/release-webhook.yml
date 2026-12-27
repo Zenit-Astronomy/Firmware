@@ -31,24 +31,34 @@ jobs:
             fi
           }
 
+          # GitHub's "Generate release notes" adds this repository's pull requests
+          # (What's Changed) and their first-time authors (New Contributors). They
+          # say nothing about the firmware, so only the summary written by hand is
+          # sent, under "What changed".
           release=$(jq -ce --arg prefix "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/" '
             .release | .tag_name as $tag
-            | (.body // "" | sub("\\s+$"; "") | split("\n")) as $lines
+            | (.body // "" | gsub("\r\n?"; "\n") | sub("\\s+$"; "") | split("\n")) as $body
+            | (reduce $body[] as $line ({skip: false, kept: []};
+                if ($line | test("^##\\s+(What.s Changed|New Contributors)\\s*$")) then .skip = true
+                elif ($line | test("^#{1,6}\\s|^\\*\\*Full Changelog\\*\\*")) then .skip = false | .kept += [$line]
+                elif .skip then .
+                else .kept += [$line]
+                end) | .kept) as $lines
             | ($lines[-1] // "" | sub("^\\s*(\\*\\*Full Changelog\\*\\*:\\s*)?"; "")) as $footer
             | if ($footer | startswith($prefix)) and
                  ($footer | ltrimstr($prefix) | test("^[^\\s<>]+\\.\\.\\.[^\\s<>]+$"))
-              then {tag: $tag, notes: ($lines[:-1] | join("\n") | sub("\\s+$"; "")), comparison: $footer}
-              else {tag: $tag, notes: ($lines | join("\n")), comparison: null}
+              then {tag: $tag, notes: ($lines[:-1] | join("\n") | sub("^\\s+"; "") | sub("\\s+$"; "")), comparison: $footer}
+              else {tag: $tag, notes: ($lines | join("\n") | sub("^\\s+"; "") | sub("\\s+$"; "")), comparison: null}
               end
           ' "$GITHUB_EVENT_PATH")
 
           # Discord's SUPPRESS_EMBEDS flag applies to the whole message.
           payload=$(jq -c '{
-            content: ("**Release: " + .tag + "**" + (if .notes == "" then "" else "\n\n" + .notes end)),
+            content: ("**Release: " + .tag + "**" + (if .notes == "" then "" else "\n\n**What changed**\n" + .notes end)),
             flags: 4, allowed_mentions: {parse: []}
           }' <<< "$release")
           if [[ $(jq '.content | length + ([explode[] | select(. > 65535)] | length)' <<< "$payload") -gt 2000 ]]; then
-            attachment_payload=$(jq -c '{content: ("**Release: " + .tag + "**"), flags: 4, allowed_mentions: {parse: []}}' <<< "$release")
+            attachment_payload=$(jq -c '{content: ("**Release: " + .tag + "**\n\n**What changed** is attached."), flags: 4, allowed_mentions: {parse: []}}' <<< "$release")
             jq -rj '.notes' <<< "$release" | post_discord \
               --form-string "payload_json=$attachment_payload" \
               --form 'files[0]=@-;filename=release-notes.md;type=text/markdown'

@@ -8,7 +8,7 @@ with its update file attached.
 
 | Product | Release tags | Current release | Changelog |
 |---|---|---|---|
-| Zenit Align Mini | `zam-<version>` | [0.1.0-rc3](https://github.com/Zenit-Astronomy/Firmware/releases/tag/zam-0.1.0-rc3) (2026-11-13, release candidate) | [zam/changelog.md](zam/changelog.md) |
+| Zenit Align Mini | `zam-<version>` | [0.1.0](https://github.com/Zenit-Astronomy/Firmware/releases/tag/zam-0.1.0) (2026-12-30) | [zam/changelog.md](zam/changelog.md) |
 
 ## Updating a device
 

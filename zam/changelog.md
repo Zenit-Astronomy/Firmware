@@ -1,13 +1,97 @@
 # Zenit Align Mini – Changelog
 
 Each section lists what changed since the version before it. The update file
-of every version is attached to its
+of every version on offer is attached to its
 [release](https://github.com/Zenit-Astronomy/Firmware/releases).
 
-## 0.1.0-rc3 – 2026-11-13
+## 0.1.0 – 2026-12-30
 
-Release: [zam-0.1.0-rc3](https://github.com/Zenit-Astronomy/Firmware/releases/tag/zam-0.1.0-rc3) ·
-Update file: `zenit-align-mini-0.1.0-rc3-d56fc29-20261113.raucb`
+Release: [zam-0.1.0](https://github.com/Zenit-Astronomy/Firmware/releases/tag/zam-0.1.0) ·
+Update file: `zenit-align-mini-0.1.0-fa2096e-20261230.raucb`
+
+The first release. It replaces the release candidates below, which are no
+longer offered for download, and lists what changed since 0.1.0-rc3.
+
+### Updating from a release candidate
+
+- Install the update file from the unit's update page as before.
+- At its first start, 0.1.0 resets the unit to factory settings once: the
+  settings, Wi-Fi networks, passwords, location, calibrations and logs are
+  erased. The hotspot gets a new password, shown on the display's NETWORK
+  page.
+- The web interface now opens over HTTPS. The browser warns once, because
+  the unit signs its own certificate. The first browser sets the web
+  password, which may not be a common one, and you confirm it by holding the
+  unit's button.
+- The motor controller needs new firmware (0.2.8, included). Install it when
+  the update page offers it: the mount does not move until then.
+- Calibrate the unit again, the level first.
+- A unit on 0.1.0 does not go back to a release candidate.
+
+### New
+
+- Visual astronomy: go to an object from the offline catalogue (12,159
+  deep-sky objects, 1,680 stars, the Moon and the planets) and track it,
+  guided by the camera, with a telescope in alt-az mode. Fine centring moves
+  in 5″ steps, and a long press on the live picture goes to the object there.
+- Visual rigs: measure each telescope's offset from the camera once, so
+  objects land in the eyepiece.
+- Backlash compensation: the unit measures the gear play of each axis in each
+  direction and takes it up only where an axis turns round.
+- Sounds, and *Find the device*, which beeps until you stop it.
+- A secure connection: the unit's certificate can be installed on a phone or
+  computer (Settings → Connection → Secure connection), and browsers then
+  open the unit without a warning.
+- Wi-Fi: a QR code on the display joins the hotspot; on a home network, the
+  router's WPS button joins it. Saved networks are listed and can be deleted.
+- The device label on the display and in the web interface: serial number,
+  versions and regulatory marks.
+- Backup and restore of the settings, the location, the rigs and the
+  calibrations.
+- A security log of sign-ins, pairings, factory resets and updates, and a
+  privacy notice.
+- A notice on Home and in Settings when a newer firmware is out. The browser
+  asks GitHub once a day, as the privacy notice says.
+- A factory reset from the unit's button; a reset started in the web
+  interface is confirmed on the unit.
+- Security updates until at least December 2031.
+
+### Improved
+
+- Polar alignment takes up the gear play and checks a long move again.
+- Blind mode aligns from the compass and the level alone: a rough alignment
+  for daytime.
+- Compass calibration takes the camera's heading from a phone's compass or
+  from the stars.
+- Move axes: hold an arrow to move, at speeds from very fine to fast.
+- Fainter stars at night: the IMX327 camera switches to high conversion gain,
+  and SmartSens cameras no longer flatten star cores. The live picture is
+  grey, with less banding.
+- The update page offers every newer controller firmware the system brings.
+- A lost home network is joined again; if it does not come back, the
+  hotspot does.
+- Each unit has its own hotspot password of twelve letters and digits.
+- A web or hotspot password that is too easy to guess is refused: a common
+  one, a run such as 12345678, a short group repeated or the product's name.
+- Wi-Fi uses channels 1 to 11 in every country.
+- Updated base system, Linux kernel and bootloader.
+- Encrypted system partitions, services with the least privileges they need
+  and a hardened kernel.
+- A plate solve that fails says only that the camera could not tell where it
+  points, without guessing at a lens cap or clouds.
+
+### Fixed
+
+- *Solve now* during polar alignment no longer switches the unit to visual
+  astronomy.
+- A click or hold on the display's network page is no longer refused while
+  the unit checks the Wi-Fi.
+- A stopped WPS search no longer drops the home network that comes back.
+- A factory reset also removes every calibration.
+- After a failed update, the unit falls back to the previous system with that
+  system's own kernel.
+
+## 0.1.0-rc3 – 2026-11-13
 
 ### New
 
@@ -46,9 +130,6 @@ Update file: `zenit-align-mini-0.1.0-rc3-d56fc29-20261113.raucb`
 
 ## 0.1.0-rc2 – 2026-10-26
 
-Release: [zam-0.1.0-rc2](https://github.com/Zenit-Astronomy/Firmware/releases/tag/zam-0.1.0-rc2) ·
-Update file: `zenit-align-mini-0.1.0-rc2-8096d7c-20261026.raucb`
-
 ### New
 
 - Motor speed setting: slow, medium or fast.
@@ -70,8 +151,5 @@ Update file: `zenit-align-mini-0.1.0-rc2-8096d7c-20261026.raucb`
   after 10 seconds without an answer.
 
 ## 0.1.0-rc1 – 2026-10-26
-
-Release: [zam-0.1.0-rc1](https://github.com/Zenit-Astronomy/Firmware/releases/tag/zam-0.1.0-rc1) ·
-Update file: `zenit-align-mini-v0.1.0-rc1.raucb`
 
 - First release candidate of the Zenit Align Mini firmware.
